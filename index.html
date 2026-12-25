@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="A simple and interactive task manager.">
+
+    <title>TaskFlow | To-Do List</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>TaskFlow<span>.</span></h1>
+        <p>Make today count.</p>
+    </header>
+
+    <!-- Main Application -->
+    <main class="container">
+
+        <!-- Task Input Form -->
+        <section class="task-input-section">
+
+            <h2>My Tasks</h2>
+
+            <form id="form">
+                <input
+                    type="text"
+                    id="text"
+                    placeholder="What needs to be done?"
+                    autocomplete="off"
+                >
+
+                <button type="submit" id="add-button">
+                    Add Task
+                </button>
+            </form>
+
+        </section>
+
+        <!-- Task Counter -->
+        <section class="task-summary">
+            <p id="count">0 tasks left</p>
+        </section>
+
+        <!-- Task Filters -->
+        <section class="task-filters">
+
+            <button type="button" data-filter="all" class="active">
+                All
+            </button>
+
+            <button type="button" data-filter="active">
+                Active
+            </button>
+
+            <button type="button" data-filter="done">
+                Done
+            </button>
+
+        </section>
+
+        <!-- Task List -->
+        <section class="task-list-section">
+
+            <ul id="list">
+                <!-- JavaScript will add tasks here -->
+            </ul>
+
+            <button type="button" id="clear-completed">
+                Clear Completed
+            </button>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>Stay focused. Keep progressing.</p>
+    </footer>
+
+</body>
+</html>

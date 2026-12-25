@@ -1,0 +1,298 @@
+
+/* =====================================
+   TASKFLOW - PASTEL PRODUCTIVITY DESIGN
+===================================== */
+
+/* 1. Color palette */
+:root {
+    --background: #F7F5FF;
+    --surface: #FFFFFF;
+    --primary: #8B7CF6;
+    --primary-dark: #7464E8;
+    --text: #302D42;
+    --secondary: #89869A;
+    --border: #ECEAF5;
+    --mint: #A8E6CF;
+    --peach: #FFD6C9;
+    --yellow: #FFF0B3;
+}
+
+/* 2. Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 3. Page */
+body {
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.6;
+}
+
+/* 4. Header */
+header {
+    text-align: center;
+    padding: 45px 20px 35px;
+    background: linear-gradient(135deg, #DCD5FF, #E9DFFF, #FCE3E8);
+}
+
+header h1 {
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+}
+
+header h1 span {
+    color: var(--primary);
+}
+
+header p {
+    color: #69647E;
+    margin-top: 5px;
+    font-size: 14px;
+}
+
+/* 5. Main container */
+.container {
+    width: 90%;
+    max-width: 650px;
+    margin: 45px auto;
+    flex: 1;
+}
+
+/* 6. Task input section */
+.task-input-section {
+    background: var(--surface);
+    padding: 28px;
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(75, 60, 130, 0.06);
+}
+
+.task-input-section h2 {
+    font-size: 23px;
+    margin-bottom: 20px;
+}
+
+#form {
+    display: flex;
+    gap: 12px;
+}
+
+#text {
+    flex: 1;
+    min-width: 0;
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 14px;
+    outline: none;
+    transition: border 0.3s ease;
+}
+
+#text:focus {
+    border-color: var(--primary);
+}
+
+#add-button {
+    padding: 14px 22px;
+    border: none;
+    border-radius: 10px;
+    background: var(--primary);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+#add-button:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+/* 7. Task summary */
+.task-summary {
+    margin: 25px 4px 15px;
+    color: var(--secondary);
+    font-size: 14px;
+}
+
+/* 8. Filters */
+.task-filters {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.task-filters button {
+    padding: 9px 20px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: white;
+    color: var(--secondary);
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.3s ease;
+}
+
+.task-filters button:hover,
+.task-filters button.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+/* 9. Task list */
+#list {
+    list-style: none;
+}
+
+#list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: white;
+    padding: 16px 18px;
+    margin-bottom: 12px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(75, 60, 130, 0.04);
+}
+
+#list li span {
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+
+/* 10. Clear completed */
+#clear-completed {
+    margin-top: 12px;
+    padding: 10px 16px;
+    background: var(--peach);
+    color: #7A493C;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+#clear-completed:hover {
+    opacity: 0.8;
+}
+
+/* 11. Footer */
+footer {
+    text-align: center;
+    padding: 22px;
+    color: var(--secondary);
+    font-size: 13px;
+}
+
+/* 12. Keyboard accessibility */
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 3px;
+}
+
+/* 13. Mobile responsiveness */
+@media (max-width: 500px) {
+    header {
+        padding: 35px 15px 28px;
+    }
+
+    header h1 {
+        font-size: 30px;
+    }
+
+    .container {
+        width: 92%;
+        margin: 28px auto;
+    }
+
+    .task-input-section {
+        padding: 20px;
+    }
+
+    #form {
+        flex-direction: column;
+    }
+
+    #add-button {
+        width: 100%;
+    }
+
+    .task-filters {
+        gap: 7px;
+    }
+
+    .task-filters button {
+        flex: 1;
+        padding: 9px 10px;
+    }
+}
+
+
+/* =====================================
+   TASK ACTIONS
+===================================== */
+
+#list li input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--primary);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+#list li button {
+    padding: 7px 12px;
+    background: var(--peach);
+    color: #7A493C;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: opacity 0.3s ease;
+}
+
+#list li button:hover {
+    opacity: 0.7;
+}
+
+
+/* Empty task state */
+
+#list .empty-message {
+    justify-content: center;
+    text-align: center;
+    padding: 28px 18px;
+    color: var(--secondary);
+    background: #FBFAFF;
+    border: 1px dashed #DCD6F5;
+    box-shadow: none;
+    font-size: 14px;
+}
+
+/* Smooth task appearance */
+
+#list li {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#list li:not(.empty-message):hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(75, 60, 130, 0.08);
+}
+
+/* Disabled-looking clear button when nothing is completed */
+
+#clear-completed:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
